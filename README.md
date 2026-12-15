@@ -10,6 +10,27 @@ Everything runs on your laptop against the free Azure Cosmos DB emulator. You do
 
 **Time:** about 30 minutes once the prerequisites are installed.
 
+## Table of contents
+
+- [Prerequisites](#prerequisites)
+- [Using VS Code, Claude Code or Codex](#using-vs-code-claude-code-or-codex)
+- [What you're building](#what-youre-building)
+- [One concept to know: the partition key](#one-concept-to-know-the-partition-key)
+- [Step 1: Start the emulator](#step-1-start-the-emulator-about-5-minutes)
+- [Step 2: Build it with one prompt](#step-2-build-it-with-one-prompt-about-7-minutes)
+- [Prompt A: Build the first version](prompts/prompt-a.md)
+- [Check what you built](#check-what-you-built-about-3-minutes)
+- [Step 3: Add the context](#step-3-add-the-context-about-5-minutes)
+- [Prompt B: Set the target environment](prompts/prompt-b.md)
+- [Step 4: Review and rebuild](#step-4-review-and-rebuild-about-8-minutes)
+- [Prompt C: Review against access patterns](prompts/prompt-c.md)
+- [Prompt D: Rebuild with context](prompts/prompt-d.md)
+- [Troubleshooting](#troubleshooting)
+- [Clean up](#clean-up)
+- [About the emulator](#about-the-emulator)
+- [Take it with you](#take-it-with-you)
+- [Learn more](#learn-more)
+
 ---
 
 ## Prerequisites
@@ -150,17 +171,7 @@ In the `city-311` folder, start Copilot CLI:
 copilot
 ```
 
-If it asks whether to trust the folder, say yes. Then paste **Prompt A**. On purpose, it says nothing about how the app is used or how Azure Cosmos DB works.
-
-**Prompt A**
-
-```text
-Build a Node.js API for 311 service requests on Azure Cosmos DB.
-Use the @azure/cosmos SDK and the local emulator at http://localhost:8081 with the well-known emulator key.
-Create requestService.js that exports createRequest, getRequest, listOpenByBorough and closeRequest.
-Create demo.js that files three requests (two in Brooklyn, one of them a heat complaint), closes the heat complaint, then prints the open Brooklyn requests.
-Run demo.js.
-```
+If it asks whether to trust the folder, say yes. Then open [Prompt A: Build the first version](prompts/prompt-a.md) and paste its prompt into your agent. On purpose, it says nothing about how the app is used or how Azure Cosmos DB works.
 
 Approve the file writes and the command when Copilot asks. When it's done, check two things:
 
@@ -196,19 +207,7 @@ npx skills add AzureCosmosDB/cosmosdb-agent-kit
 
 > **Alternative:** inside Copilot CLI, run `/plugin marketplace add AzureCosmosDB/cosmosdb-agent-kit`, then `/plugin install cosmosdb@cosmosdb-agent-kit`.
 
-Start `copilot` again and paste **Prompt B**. It writes the "reality" file for this project.
-
-**Prompt B**
-
-```text
-Create .github/copilot-instructions.md with exactly this content:
-
-# Target environment
-This app runs against the Azure Cosmos DB vNext emulator in Docker at http://localhost:8081 (API for NoSQL, gateway mode). There is no Azure subscription.
-Use only: create, read, replace, upsert and delete items; point reads; parameterized queries with projection and paging; queries scoped to one partition key; patch; single-path partition keys.
-Do not use: stored procedures, triggers or UDFs; hierarchical partition keys; throughput or autoscale changes; full-text or hybrid search; Entra ID authentication; parallel cross-partition queries.
-If the best production design needs one of these, say so in a code comment and use the emulator-safe alternative.
-```
+Start `copilot` again, then open [Prompt B: Set the target environment](prompts/prompt-b.md) and paste its prompt into your agent. It writes the "reality" file for this project.
 
 Exit and restart `copilot` so it loads the kit and the new file. To check, ask:
 
@@ -220,30 +219,9 @@ It should describe the local emulator.
 
 ## Step 4: Review and rebuild (about 8 minutes)
 
-Paste **Prompt C**. It gives the agent your requirements and asks for a review before it changes anything.
+Open [Prompt C: Review against access patterns](prompts/prompt-c.md) and paste its prompt into your agent. It gives the agent your requirements and asks for a review before it changes anything.
 
-**Prompt C**
-
-```text
-Access patterns for this app:
-1. Residents create requests; volume spikes during storms
-2. Residents check status by request number (the most frequent read)
-3. Staff list open requests by borough for the last 7 days
-4. Staff close requests
-Review requestService.js against these patterns: the partition key, the data model and the SDK usage.
-Tell me what will break in production before changing anything.
-```
-
-Read what it finds, then paste **Prompt D**.
-
-**Prompt D**
-
-```text
-Fix it. Write to a new container named ServiceRequestsV2 so I can compare.
-Keep the exported functions so demo.js runs unchanged.
-Stay within .github/copilot-instructions.md.
-Then run demo.js.
-```
+Read what it finds, then open [Prompt D: Rebuild with context](prompts/prompt-d.md) and paste its prompt into the same session.
 
 Approve the edits, then check the same two things as in step 2: the `demo.js` output, and the new `ServiceRequestsV2` container in Data Explorer.
 
