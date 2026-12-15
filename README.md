@@ -2,6 +2,8 @@
 
 In this hands-on lab you build a small API on [Azure Cosmos DB](https://learn.microsoft.com/azure/cosmos-db/overview), starting from an empty folder, with [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) writing the code.
 
+**Prefer another coding agent?** You can also do this lab in **VS Code with GitHub Copilot Chat (agent mode)**, or with **Claude Code** or **OpenAI Codex**. The walkthrough uses Copilot CLI, but the prompts, app and emulator are the same.
+
 You build it twice. First from a one-line prompt, the way most tickets start. Then again after giving the agent context: the rules of how Azure Cosmos DB works, how your app is actually used, and what environment it runs in. You run the same test against both versions and compare.
 
 Everything runs on your laptop against the free Azure Cosmos DB emulator. You don't need an Azure subscription, and there's no sample code to download.
@@ -14,7 +16,9 @@ Everything runs on your laptop against the free Azure Cosmos DB emulator. You do
 
 Install and check everything below **before** the session. Venue Wi-Fi is rarely fast enough to download container images and runtimes for a whole room.
 
-### 1. A GitHub Copilot plan
+If you're using another agent, use its account and setup instead of the Copilot-specific prerequisites in items 1 and 4. Docker, Node.js and the emulator are still required.
+
+### 1. A GitHub Copilot plan (Copilot users)
 
 GitHub Copilot CLI works with all Copilot plans. If you get Copilot through your organization, an admin must have the Copilot CLI policy enabled in the organization's settings. If you can't start Copilot CLI with your work account, check with your admin or use a personal account.
 
@@ -39,7 +43,7 @@ node --version
 npm --version
 ```
 
-### 4. GitHub Copilot CLI
+### 4. GitHub Copilot CLI (default walkthrough)
 
 Install it with **one** of these:
 
@@ -84,10 +88,16 @@ Any terminal works. You'll use the browser for Data Explorer, the emulator's bui
 
 - [ ] `docker version` shows a running server
 - [ ] `node --version` shows v22 or later
-- [ ] `copilot` starts and you're signed in
+- [ ] Your chosen coding agent starts and you're signed in (`copilot` for the default walkthrough)
 - [ ] The emulator image is pulled
 
 ---
+
+## Using VS Code, Claude Code or Codex
+
+Open the `city-311` folder you create in step 1 in your chosen tool. In VS Code, use GitHub Copilot Chat in **agent mode**. For Claude Code or Codex, start a session in that folder. Paste Prompts A through D in the same order, and approve file edits and terminal commands as needed. Instructions to start, exit or restart `copilot` apply only to the CLI walkthrough; use your tool's session controls instead.
+
+In step 3, run `npx skills add AzureCosmosDB/cosmosdb-agent-kit` from the project folder and select your agent when prompted. The `/plugin` alternative shown there is specific to Copilot CLI. Prompt B writes `.github/copilot-instructions.md`, which Copilot reads automatically. For other agents, explicitly ask them to read and follow that file, or copy its contents into their supported project instructions. Before continuing, check that your agent can describe both the kit's rules and the local emulator constraints. Keep Prompt D's instruction to follow the environment file.
 
 ## What you're building
 
@@ -296,7 +306,7 @@ Rules from the kit. Requirements from you. Reality from your environment.
 ## Learn more
 
 - [Azure Cosmos DB overview](https://learn.microsoft.com/azure/cosmos-db/overview)
-- [Azure Cosmos DB Agent Kit](https://github.com/AzureCosmosDB/cosmosdb-agent-kit)
-- [Azure Cosmos DB emulator (Linux, vNext)](https://learn.microsoft.com/azure/cosmos-db/emulator-linux)
+- **Repo:** [Explore the Azure Cosmos DB Agent Kit](https://github.com/AzureCosmosDB/cosmosdb-agent-kit)
+- **Emulator:** [Get started with the Azure Cosmos DB emulator (Linux, vNext)](https://learn.microsoft.com/azure/cosmos-db/emulator-linux)
 - [Install GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
-- [GitHub Copilot CLI + Azure Cosmos DB Agent Kit (devblog)](https://devblogs.microsoft.com/cosmosdb/github-copilot-cli-cosmos-db-agent-kit)
+- **Devblog:** [Read about GitHub Copilot CLI + Azure Cosmos DB Agent Kit](https://devblogs.microsoft.com/cosmosdb/github-copilot-cli-cosmos-db-agent-kit)
